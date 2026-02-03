@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Solar Savings Calculator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#19e66b",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#112117",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "sans": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0e1b13] dark:text-white transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7f3ec] dark:border-[#2a3d31] px-10 py-3 bg-white dark:bg-[#112117] z-10">
+<div class="flex items-center gap-4 text-[#0e1b13] dark:text-white">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined text-3xl">wb_sunny</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">SolarSavings</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="hidden md:flex items-center gap-9">
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">How it Works</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Panel Options</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Case Studies</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">About Us</a>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-[#0e1b13] text-sm font-bold leading-normal tracking-[0.015em] hover:opacity-90 transition-opacity">
+<span class="truncate">Get a Quote</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center">
+<div class="layout-content-container flex flex-col max-w-[1200px] w-full px-4 md:px-10 py-10">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-3 mb-8">
+<div class="flex min-w-72 flex-col gap-2">
+<p class="text-4xl md:text-5xl font-black leading-tight tracking-[-0.033em]">Solar Savings Calculator</p>
+<p class="text-[#4e976b] dark:text-[#7abf94] text-lg font-normal leading-normal max-w-2xl">
+                            Estimate your potential savings, panel requirements, and environmental impact in seconds using our smart modeling tool.
+                        </p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Inputs -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<div class="bg-white dark:bg-[#1a2e22] rounded-xl p-6 shadow-sm border border-[#e7f3ec] dark:border-[#2a3d31]">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">settings_input_component</span>
+<h2 class="text-xl font-bold tracking-[-0.015em]">1. Input Your Details</h2>
+</div>
+<div class="flex flex-wrap gap-4 py-3">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-sm font-medium leading-normal pb-2">Monthly Electricity Bill ($)</p>
+<div class="relative">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#4e976b]">$</span>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0e1b13] dark:text-white focus:outline-0 focus:ring-0 border border-[#d0e7d9] dark:border-[#2a3d31] bg-[#f8fcfa] dark:bg-[#112117] focus:border-primary h-14 pl-8 pr-4 text-base font-normal" placeholder="150" value="180"/>
+</div>
+</label>
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-sm font-medium leading-normal pb-2">Roof Area (sq ft)</p>
+<div class="relative">
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0e1b13] dark:text-white focus:outline-0 focus:ring-0 border border-[#d0e7d9] dark:border-[#2a3d31] bg-[#f8fcfa] dark:bg-[#112117] focus:border-primary h-14 p-4 text-base font-normal" placeholder="500" value="850"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-[#4e976b] text-sm">sq ft</span>
+</div>
+</label>
+</div>
+<div class="mt-4">
+<div class="relative flex w-full flex-col items-start justify-between gap-3 p-0 md:flex-row md:items-center">
+<div class="flex w-full shrink-[3] items-center justify-between">
+<p class="text-sm font-medium leading-normal">Sun Exposure (hours/day)</p>
+</div>
+<div class="flex h-4 w-full items-center gap-4 md:max-w-xs">
+<div class="flex h-1.5 flex-1 rounded-full bg-[#d0e7d9] dark:bg-[#2a3d31]">
+<div class="h-full w-[65%] rounded-full bg-primary"></div>
+<div class="relative"><div class="absolute -left-2 -top-1.5 size-4 rounded-full bg-primary shadow-md border-2 border-white dark:border-[#1a2e22]"></div></div>
+</div>
+<p class="text-sm font-bold leading-normal">6.5</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Visual Chart Placeholder -->
+<div class="bg-white dark:bg-[#1a2e22] rounded-xl p-6 shadow-sm border border-[#e7f3ec] dark:border-[#2a3d31]">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold">Projected Cumulative Savings</h3>
+<div class="flex gap-2">
+<span class="flex items-center gap-1 text-xs font-medium"><div class="size-2 rounded-full bg-primary"></div> Solar</span>
+<span class="flex items-center gap-1 text-xs font-medium"><div class="size-2 rounded-full bg-[#d0e7d9]"></div> Traditional</span>
+</div>
+</div>
+<div class="h-64 w-full flex items-end gap-2 md:gap-4 px-2">
+<div class="flex-1 bg-[#d0e7d9] dark:bg-[#2a3d31] rounded-t h-[20%]"></div>
+<div class="flex-1 bg-[#d0e7d9] dark:bg-[#2a3d31] rounded-t h-[35%]"></div>
+<div class="flex-1 bg-primary rounded-t h-[50%]"></div>
+<div class="flex-1 bg-primary rounded-t h-[65%]"></div>
+<div class="flex-1 bg-primary rounded-t h-[80%]"></div>
+<div class="flex-1 bg-primary rounded-t h-[95%]"></div>
+<div class="flex-1 bg-primary rounded-t h-full"></div>
+</div>
+<div class="flex justify-between mt-4 text-xs font-medium text-[#4e976b]">
+<span>Year 1</span>
+<span>Year 5</span>
+<span>Year 10</span>
+<span>Year 15</span>
+<span>Year 20</span>
+<span>Year 25</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Results Summary -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<div class="bg-background-dark text-white rounded-xl p-8 shadow-xl relative overflow-hidden">
+<!-- Abstract Background Pattern -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+<h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                                Your Estimate
+                            </h2>
+<div class="space-y-6">
+<div class="flex justify-between items-end border-b border-[#2a3d31] pb-4">
+<div>
+<p class="text-[#7abf94] text-sm uppercase tracking-wider font-bold">Panels Needed</p>
+<p class="text-4xl font-black mt-1">18 <span class="text-lg font-normal">units</span></p>
+</div>
+<span class="material-symbols-outlined text-primary mb-1">grid_view</span>
+</div>
+<div class="flex justify-between items-end border-b border-[#2a3d31] pb-4">
+<div>
+<p class="text-[#7abf94] text-sm uppercase tracking-wider font-bold">Annual Savings</p>
+<p class="text-4xl font-black mt-1 text-primary">$2,450</p>
+</div>
+<span class="material-symbols-outlined text-primary mb-1">savings</span>
+</div>
+<div class="flex justify-between items-end border-b border-[#2a3d31] pb-4">
+<div>
+<p class="text-[#7abf94] text-sm uppercase tracking-wider font-bold">CO2 Reduction</p>
+<p class="text-4xl font-black mt-1">4.2 <span class="text-lg font-normal">tons/yr</span></p>
+</div>
+<span class="material-symbols-outlined text-primary mb-1">eco</span>
+</div>
+</div>
+<div class="mt-8 bg-[#1a2e22] rounded-lg p-4 border border-[#2a3d31]">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="text-sm text-[#7abf94]">This estimate is based on average local rates and system performance. Payback period is approximately 5.4 years.</p>
+</div>
+</div>
+<button class="w-full mt-8 flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-6 bg-primary text-background-dark text-lg font-bold leading-normal tracking-[0.015em] hover:scale-[1.02] transition-transform">
+<span class="truncate">Get a Custom Proposal</span>
+<span class="material-symbols-outlined ml-2">arrow_forward</span>
+</button>
+</div>
+<!-- Environmental Impact Card -->
+<div class="bg-white dark:bg-[#1a2e22] rounded-xl p-6 shadow-sm border border-[#e7f3ec] dark:border-[#2a3d31]">
+<h3 class="font-bold mb-4">Environmental Equivalent</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex items-center gap-3 bg-[#f8fcfa] dark:bg-[#112117] p-3 rounded-lg">
+<span class="material-symbols-outlined text-[#4e976b]">forest</span>
+<div>
+<p class="text-lg font-bold">72</p>
+<p class="text-[10px] text-[#4e976b] uppercase">Trees Planted</p>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-[#f8fcfa] dark:bg-[#112117] p-3 rounded-lg">
+<span class="material-symbols-outlined text-[#4e976b]">directions_car</span>
+<div>
+<p class="text-lg font-bold">10k</p>
+<p class="text-[10px] text-[#4e976b] uppercase">Miles Driven</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Features Section -->
+<div class="mt-20">
+<h2 class="text-[22px] font-bold leading-tight tracking-[-0.015em] mb-8 text-center">Why Switch to Solar?</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="flex flex-col items-center text-center p-6 rounded-xl bg-white dark:bg-[#1a2e22] border border-[#e7f3ec] dark:border-[#2a3d31]">
+<div class="size-12 rounded-full bg-primary/20 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<h4 class="font-bold mb-2">Reduce Utility Costs</h4>
+<p class="text-sm text-[#4e976b]">Lock in your electricity rate and save thousands over the system's lifetime.</p>
+</div>
+<div class="flex flex-col items-center text-center p-6 rounded-xl bg-white dark:bg-[#1a2e22] border border-[#e7f3ec] dark:border-[#2a3d31]">
+<div class="size-12 rounded-full bg-primary/20 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary">home_work</span>
+</div>
+<h4 class="font-bold mb-2">Increase Property Value</h4>
+<p class="text-sm text-[#4e976b]">Solar installations can increase home resale value by up to 4.1% on average.</p>
+</div>
+<div class="flex flex-col items-center text-center p-6 rounded-xl bg-white dark:bg-[#1a2e22] border border-[#e7f3ec] dark:border-[#2a3d31]">
+<div class="size-12 rounded-full bg-primary/20 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<h4 class="font-bold mb-2">Energy Independence</h4>
+<p class="text-sm text-[#4e976b]">Protect yourself from rising energy costs and grid instability.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white dark:bg-[#0e1b13] py-12 px-10 border-t border-[#e7f3ec] dark:border-[#2a3d31]">
+<div class="max-w-[1200px] mx-auto flex flex-col md:flex-row justify-between items-start gap-8">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-4 text-[#0e1b13] dark:text-white">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined text-3xl">wb_sunny</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">SolarSavings</h2>
+</div>
+<p class="text-sm text-[#4e976b] max-w-xs">Empowering homeowners to transition to clean, renewable energy through transparent data and professional installation.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-12">
+<div>
+<h5 class="font-bold mb-4 text-xs uppercase tracking-widest text-primary">Company</h5>
+<ul class="text-sm space-y-2 text-[#4e976b]">
+<li><a class="hover:text-primary" href="#">About</a></li>
+<li><a class="hover:text-primary" href="#">Careers</a></li>
+<li><a class="hover:text-primary" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold mb-4 text-xs uppercase tracking-widest text-primary">Support</h5>
+<ul class="text-sm space-y-2 text-[#4e976b]">
+<li><a class="hover:text-primary" href="#">Help Center</a></li>
+<li><a class="hover:text-primary" href="#">Warranty</a></li>
+<li><a class="hover:text-primary" href="#">Financing</a></li>
+</ul>
+</div>
+<div class="col-span-2 md:col-span-1">
+<h5 class="font-bold mb-4 text-xs uppercase tracking-widest text-primary">Newsletter</h5>
+<div class="flex gap-2">
+<input class="bg-background-light dark:bg-[#1a2e22] border-none rounded-lg text-sm px-4 h-10 w-full focus:ring-primary" placeholder="Email" type="email"/>
+<button class="bg-primary px-4 rounded-lg text-background-dark font-bold text-sm">Join</button>
+</div>
+</div>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto mt-12 pt-8 border-t border-[#e7f3ec] dark:border-[#2a3d31] flex justify-between items-center text-xs text-[#4e976b]">
+<p>© 2024 SolarSavings Inc. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>
